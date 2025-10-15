@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+
+# Environment
+.env
+.env.local
+
+# Uploads
+uploads/
+temp/
+*.mp3
+*.wav
+*.flac
+
+# Database
+*.db
+*.sqlite
+
+# Logs
+*.log

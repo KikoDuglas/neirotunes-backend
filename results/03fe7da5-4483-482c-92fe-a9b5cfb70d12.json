@@ -1,0 +1,52 @@
+{
+  "filename": "03fe7da5-4483-482c-92fe-a9b5cfb70d12.mp3",
+  "filepath": "uploads\\03fe7da5-4483-482c-92fe-a9b5cfb70d12.mp3",
+  "file_format": ".mp3",
+  "file_size_mb": 10.38,
+  "duration_sec": 433.0399791666667,
+  "duration_min": 7.217332986111112,
+  "tempo_bpm": 144.23076923076923,
+  "num_beats": 1027,
+  "sample_rate": 48000,
+  "avg_spectral_centroid": 3096.118632974192,
+  "spectral_centroid_std": 1367.3219469342068,
+  "avg_spectral_rolloff": 6940.335153517414,
+  "avg_spectral_bandwidth": 3556.5958809695894,
+  "avg_rms_energy": 0.1529352366924286,
+  "max_rms_energy": 0.36999693512916565,
+  "min_rms_energy": 1.8173479929828318e-06,
+  "dynamic_range": 0.3699951171875,
+  "energy_score": 15.293523788452148,
+  "avg_zero_crossing": 0.053703973737160696,
+  "zcr_std": 0.03709923757260204,
+  "num_segments": 184,
+  "chroma_mean": [
+    0.4592147171497345,
+    0.3850995600223541,
+    0.40569832921028137,
+    0.5004448294639587,
+    0.6676333546638489,
+    0.5147990584373474,
+    0.40988093614578247,
+    0.3861967921257019,
+    0.4304438829421997,
+    0.4006668031215668,
+    0.3976441025733948,
+    0.5382294058799744
+  ],
+  "mfcc_means": [
+    -162.25355529785156,
+    134.80508422851562,
+    -19.28766441345215,
+    39.4193115234375,
+    -19.468530654907227
+  ],
+  "genre_hint": "Trance/Psytrance",
+  "burning_man_score": 8.5,
+  "burning_man_ready": true,
+  "recommendations": [
+    "🎧 Export to WAV/FLAC for better quality",
+    "✅ Excellent! Burning Man ready!"
+  ],
+  "analyzed_at": "2025-10-15T15:03:54.692028"
+}

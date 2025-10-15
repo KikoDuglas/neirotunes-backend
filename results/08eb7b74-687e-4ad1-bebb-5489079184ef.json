@@ -1,0 +1,53 @@
+{
+  "filename": "08eb7b74-687e-4ad1-bebb-5489079184ef.mp3",
+  "filepath": "uploads\\08eb7b74-687e-4ad1-bebb-5489079184ef.mp3",
+  "file_format": ".mp3",
+  "file_size_mb": 3.53,
+  "duration_sec": 161.43997916666666,
+  "duration_min": 2.6906663194444445,
+  "tempo_bpm": 175.78125,
+  "num_beats": 434,
+  "sample_rate": 48000,
+  "avg_spectral_centroid": 3474.8924660053804,
+  "spectral_centroid_std": 1548.231287248198,
+  "avg_spectral_rolloff": 7341.473612487612,
+  "avg_spectral_bandwidth": 3716.8850524738223,
+  "avg_rms_energy": 0.12614640593528748,
+  "max_rms_energy": 0.36884450912475586,
+  "min_rms_energy": 1.5794249463851884e-07,
+  "dynamic_range": 0.3688443601131439,
+  "energy_score": 12.614640235900879,
+  "avg_zero_crossing": 0.060384050059877764,
+  "zcr_std": 0.04167591946218009,
+  "num_segments": 137,
+  "chroma_mean": [
+    0.32080256938934326,
+    0.30027562379837036,
+    0.3136911690235138,
+    0.373856782913208,
+    0.5512203574180603,
+    0.493272602558136,
+    0.42018070816993713,
+    0.36439839005470276,
+    0.3223974406719208,
+    0.30605843663215637,
+    0.309914231300354,
+    0.35333311557769775
+  ],
+  "mfcc_means": [
+    -177.2764129638672,
+    117.3697738647461,
+    -25.672441482543945,
+    33.945831298828125,
+    -18.00078582763672
+  ],
+  "genre_hint": "Hard Techno/Drum & Bass",
+  "burning_man_score": 4.0,
+  "burning_man_ready": false,
+  "recommendations": [
+    "❌ Low score - significant improvements needed",
+    "⏱️ Track too short - extend to 4-5 minutes minimum",
+    "🎧 Export to WAV/FLAC for better quality"
+  ],
+  "analyzed_at": "2025-10-15T15:03:21.791624"
+}

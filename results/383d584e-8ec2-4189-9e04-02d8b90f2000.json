@@ -1,0 +1,53 @@
+{
+  "filename": "383d584e-8ec2-4189-9e04-02d8b90f2000.mp3",
+  "filepath": "uploads\\383d584e-8ec2-4189-9e04-02d8b90f2000.mp3",
+  "file_format": ".mp3",
+  "file_size_mb": 2.61,
+  "duration_sec": 131.75997916666665,
+  "duration_min": 2.1959996527777776,
+  "tempo_bpm": 90.7258064516129,
+  "num_beats": 198,
+  "sample_rate": 48000,
+  "avg_spectral_centroid": 2772.5885687767855,
+  "spectral_centroid_std": 810.4141355504596,
+  "avg_spectral_rolloff": 5406.532067109204,
+  "avg_spectral_bandwidth": 2818.202310597414,
+  "avg_rms_energy": 0.18013566732406616,
+  "max_rms_energy": 0.31328511238098145,
+  "min_rms_energy": 1.5480964066227898e-05,
+  "dynamic_range": 0.31326964497566223,
+  "energy_score": 18.013566970825195,
+  "avg_zero_crossing": 0.0609758652376953,
+  "zcr_std": 0.03217187489620779,
+  "num_segments": 29,
+  "chroma_mean": [
+    0.4307645261287689,
+    0.4058477282524109,
+    0.35099875926971436,
+    0.30120331048965454,
+    0.3280327618122101,
+    0.3610617220401764,
+    0.5147810578346252,
+    0.4652478098869324,
+    0.36587685346603394,
+    0.3831738233566284,
+    0.4718492925167084,
+    0.573700487613678
+  ],
+  "mfcc_means": [
+    -134.30245971679688,
+    153.42034912109375,
+    -57.065303802490234,
+    58.92642593383789,
+    -13.707613945007324
+  ],
+  "genre_hint": "Trip-Hop/Experimental",
+  "burning_man_score": 4.0,
+  "burning_man_ready": false,
+  "recommendations": [
+    "❌ Low score - significant improvements needed",
+    "⏱️ Track too short - extend to 4-5 minutes minimum",
+    "🎧 Export to WAV/FLAC for better quality"
+  ],
+  "analyzed_at": "2025-10-15T15:05:51.334492"
+}

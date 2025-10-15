@@ -1,0 +1,53 @@
+{
+  "filename": "87a96d1b-1862-4587-951f-396c683eb68a.mp3",
+  "filepath": "uploads\\87a96d1b-1862-4587-951f-396c683eb68a.mp3",
+  "file_format": ".mp3",
+  "file_size_mb": 4.85,
+  "duration_sec": 239.83997916666667,
+  "duration_min": 3.997332986111111,
+  "tempo_bpm": 117.1875,
+  "num_beats": 461,
+  "sample_rate": 48000,
+  "avg_spectral_centroid": 2508.639404129046,
+  "spectral_centroid_std": 1198.8412239374536,
+  "avg_spectral_rolloff": 6008.873624082722,
+  "avg_spectral_bandwidth": 3852.1627862206838,
+  "avg_rms_energy": 0.1544896960258484,
+  "max_rms_energy": 0.49674034118652344,
+  "min_rms_energy": 2.1113091861479916e-06,
+  "dynamic_range": 0.4967382252216339,
+  "energy_score": 15.448969841003418,
+  "avg_zero_crossing": 0.02843256181204136,
+  "zcr_std": 0.035469280525076995,
+  "num_segments": 104,
+  "chroma_mean": [
+    0.4447258710861206,
+    0.46691545844078064,
+    0.4879662096500397,
+    0.5232862830162048,
+    0.636479377746582,
+    0.5496314764022827,
+    0.5200640559196472,
+    0.499194860458374,
+    0.5135812163352966,
+    0.5743891000747681,
+    0.5128073692321777,
+    0.4820859730243683
+  ],
+  "mfcc_means": [
+    -212.60357666015625,
+    131.09266662597656,
+    17.170015335083008,
+    38.57966232299805,
+    3.403505563735962
+  ],
+  "genre_hint": "Melodic Techno",
+  "burning_man_score": 7.5,
+  "burning_man_ready": true,
+  "recommendations": [
+    "⏱️ Consider extending to 5+ minutes for better DJ flow",
+    "🎧 Export to WAV/FLAC for better quality",
+    "✅ Good quality - ready with minor tweaks"
+  ],
+  "analyzed_at": "2025-10-15T15:03:17.536261"
+}
