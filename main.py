@@ -16,11 +16,22 @@ import json
 from datetime import datetime
 import shutil
 import uuid
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 # Import our custom analyzer
 from services.track_analyzer import TrackAnalyzer
 from services.library_organizer import LibraryOrganizer
 from services.suno_integration import SunoIntegration
+from services.auth import (
+    authenticate_user,
+    create_access_token,
+    create_user,
+    get_current_user,
+    get_password_hash
+)
 
 # Configuration
 UPLOAD_DIR = Path("./uploads")
@@ -40,11 +51,15 @@ app = FastAPI(
     redoc_url="/api/redoc"
 )
 
-# CORS Middleware
+# CORS Configuration from environment
+CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:5173").split(",")
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
+
+# CORS Middleware - Allow all origins for now
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # В продакшені замінити на конкретні домени
-    allow_credentials=True,
+    allow_origins=["*"],  # Allow all origins temporarily
+    allow_credentials=False,  # Must be False when allow_origins is ["*"]
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -80,6 +95,23 @@ class SunoImportRequest(BaseModel):
     cookie: str
     limit: Optional[int] = 100
 
+class LoginRequest(BaseModel):
+    """Login request"""
+    email: str
+    password: str
+
+class RegisterRequest(BaseModel):
+    """User registration request"""
+    email: str
+    password: str
+    full_name: str
+
+class TokenResponse(BaseModel):
+    """JWT token response"""
+    access_token: str
+    token_type: str = "bearer"
+    user: dict
+
 # ============================================================================
 # Health Check
 # ============================================================================
@@ -100,6 +132,83 @@ async def health_check():
     return {
         "status": "healthy",
         "timestamp": datetime.now().isoformat()
+    }
+
+# ============================================================================
+# Authentication Endpoints
+# ============================================================================
+
+@app.post("/api/auth/register", response_model=TokenResponse)
+async def register(request: RegisterRequest):
+    """
+    Register a new user
+
+    Returns JWT token for immediate login
+    """
+    try:
+        # Create user
+        user = create_user(
+            email=request.email,
+            password=request.password,
+            full_name=request.full_name
+        )
+
+        # Generate token
+        access_token = create_access_token(data={"sub": user["email"]})
+
+        return TokenResponse(
+            access_token=access_token,
+            user={
+                "email": user["email"],
+                "full_name": user["full_name"],
+                "tier": user.get("tier", "free")
+            }
+        )
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Registration failed: {str(e)}")
+
+
+@app.post("/api/auth/login", response_model=TokenResponse)
+async def login(request: LoginRequest):
+    """
+    Login with email and password
+
+    Returns JWT token for authenticated requests
+    """
+    user = authenticate_user(request.email, request.password)
+
+    if not user:
+        raise HTTPException(
+            status_code=401,
+            detail="Incorrect email or password"
+        )
+
+    # Generate token
+    access_token = create_access_token(data={"sub": user["email"]})
+
+    return TokenResponse(
+        access_token=access_token,
+        user={
+            "email": user["email"],
+            "full_name": user["full_name"],
+            "tier": user.get("tier", "free")
+        }
+    )
+
+
+@app.get("/api/auth/me")
+async def get_me(current_user: dict = Depends(get_current_user)):
+    """
+    Get current authenticated user info
+
+    Requires: Bearer token in Authorization header
+    """
+    return {
+        "email": current_user["email"],
+        "authenticated": True
     }
 
 # ============================================================================
@@ -372,19 +481,54 @@ async def organize_library(request: OrganizeRequest):
 async def export_library():
     """
     Export organized library as ZIP file
+
+    Creates a ZIP archive containing:
+    - All analyzed tracks
+    - Analysis JSON files
+    - Organized folder structure (if exists)
     """
     try:
-        zip_path = ORGANIZED_DIR / "library.zip"
+        # Create temporary ZIP path
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        zip_base_path = ORGANIZED_DIR / f"neirotunes_library_{timestamp}"
 
-        # Create ZIP (implement this)
-        # shutil.make_archive(...)
+        # Check if there are files to export
+        upload_files = list(UPLOAD_DIR.glob("*"))
+        result_files = list(RESULTS_DIR.glob("*.json"))
 
-        return FileResponse(
-            path=zip_path,
-            filename="neirotunes_library.zip",
-            media_type="application/zip"
+        if not upload_files and not result_files:
+            raise HTTPException(status_code=404, detail="No files to export. Library is empty.")
+
+        # Create ZIP archive
+        zip_path = shutil.make_archive(
+            str(zip_base_path),
+            'zip',
+            UPLOAD_DIR.parent,
+            base_dir=None
         )
 
+        # If organized directory has content, include it
+        if list(ORGANIZED_DIR.glob("*")):
+            # For now, just export uploads and results
+            # You can enhance this to include organized files
+            pass
+
+        zip_file_path = Path(zip_path)
+
+        if not zip_file_path.exists():
+            raise HTTPException(status_code=500, detail="Failed to create ZIP archive")
+
+        return FileResponse(
+            path=str(zip_file_path),
+            filename=f"neirotunes_library_{timestamp}.zip",
+            media_type="application/zip",
+            headers={
+                "Content-Disposition": f"attachment; filename=neirotunes_library_{timestamp}.zip"
+            }
+        )
+
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Export failed: {str(e)}")
 
@@ -424,10 +568,12 @@ async def import_from_suno(request: SunoImportRequest, background_tasks: Backgro
 if __name__ == "__main__":
     import uvicorn
 
+    port = int(os.getenv("PORT", 8080))
+
     uvicorn.run(
         "main:app",
         host="0.0.0.0",
-        port=8000,
-        reload=True,
+        port=port,
+        reload=False,
         log_level="info"
     )
